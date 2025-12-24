@@ -1,0 +1,100 @@
+{
+  "name": "soul-gem-analyzer",
+  "version": "1.1.0",
+  "description": "上古玉魄属性分析器 - 基于种族属性成长曲线的玉魄价值计算工具",
+  "main": "electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:dev": "electron .",
+    "pre:electron:build": "node scripts/pre-build.js",
+    "electron:build": "npm run pre:electron:build && vite build && electron-builder --win",
+    "electron:build:mac": "npm run pre:electron:build && vite build && electron-builder --mac",
+    "electron:build:all": "npm run pre:electron:build && vite build && electron-builder -mwl",
+    "dist": "electron-builder"
+  },
+  "keywords": [
+    "梦幻西游",
+    "上古玉魄",
+    "属性分析",
+    "游戏工具"
+  ],
+  "author": "Soul Gem Analyzer Team",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
+  },
+  "build": {
+    "appId": "com.soulgem.analyzer",
+    "productName": "上古玉魄属性分析器",
+    "directories": {
+      "output": "electron-dist"
+    },
+    "files": [
+      "electron/**/*",
+      "web-dist/**/*",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon-256.png"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "assets/icon-512.png",
+      "category": "public.app-category.utilities",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
+    },
+    "dmg": {
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "asar": false
+  }
+}

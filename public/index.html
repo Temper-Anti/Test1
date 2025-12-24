@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>上古玉魄属性分析器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💎 上古玉魄属性分析器</h1>
+      <p class="subtitle">基于种族属性成长曲线的玉魄价值计算工具</p>
+    </header>
+
+    <main>
+      <section class="settings-section">
+        <h2>⚙️ 设置</h2>
+        <div class="settings-grid">
+          <div class="setting-item">
+            <label for="raceSelect">选择种族：</label>
+            <select id="raceSelect">
+              <option value="human">👤 人族</option>
+              <option value="immortal">🧙 仙族</option>
+              <option value="demon">👹 魔族</option>
+              <option value="all">🌐 全部种族</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label for="gemTypeSelect">玉魄类型：</label>
+            <select id="gemTypeSelect">
+              <option value="yang">☀️ 上古玉魄·阳</option>
+              <option value="yin">🌙 上古玉魄·阴</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="input-section">
+        <h2>📝 玉魄输入</h2>
+        <div id="gemInputs" class="gem-inputs">
+          <div class="gem-input-item" data-index="0">
+            <div class="gem-header">
+              <span class="gem-title">上古玉魄 1</span>
+              <button class="btn-remove" onclick="removeGemInput(0)" title="删除此玉魄">×</button>
+            </div>
+            <div class="gem-fields">
+              <div class="field-group">
+                <label for="price-0">💰 价格：</label>
+                <input type="number" id="price-0" class="price-input" placeholder="例如：65" min="0" step="0.01">
+              </div>
+              <div class="field-group">
+                <label for="attributes-0">📋 属性信息：</label>
+                <textarea id="attributes-0" class="attributes-textarea" rows="6" placeholder="请粘贴玉魄属性信息&#10;示例格式：&#10;內蒙区-雄鹰岭&#10;气血 +68&#10;¥65&#10;防御 +10 抗法暴 +19"></textarea>
+              </div>
+            </div>
+            <div class="gem-errors" id="errors-0"></div>
+          </div>
+        </div>
+        <button class="btn-add" onclick="addGemInput()">➕ 添加玉魄</button>
+      </section>
+
+      <section class="action-section">
+        <button class="btn-primary" onclick="analyzeGems()">🔍 分析计算</button>
+        <button class="btn-secondary" onclick="clearAll()">🗑️ 清空全部</button>
+      </section>
+
+      <section class="results-section" id="resultsSection" style="display: none;">
+        <h2>📊 分析结果</h2>
+        <div id="resultsContent"></div>
+      </section>
+
+      <section class="comparison-section" id="comparisonSection" style="display: none;">
+        <h2>🏆 性价比对比</h2>
+        <div id="comparisonContent"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>💎 上古玉魄属性分析器 v1.0 | 梦幻西游辅助工具</p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

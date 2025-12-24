@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Icon</title>
+</head>
+<body>
+  <canvas id="canvas" width="256" height="256"></canvas>
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    const gradient1 = ctx.createLinearGradient(0, 0, 256, 256);
+    gradient1.addColorStop(0, '#4facfe');
+    gradient1.addColorStop(1, '#00f2fe');
+    
+    ctx.fillStyle = gradient1;
+    ctx.fillRect(0, 0, 256, 256);
+    
+    ctx.beginPath();
+    ctx.roundRect(0, 0, 256, 256, 32);
+    ctx.fillStyle = gradient1;
+    ctx.fill();
+    
+    ctx.beginPath();
+    ctx.arc(128, 128, 60, 0, 2 * Math.PI);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.fill();
+    
+    const gradient2 = ctx.createLinearGradient(0, 0, 256, 256);
+    gradient2.addColorStop(0, '#f093fb');
+    gradient2.addColorStop(1, '#f5576c');
+    
+    ctx.beginPath();
+    ctx.arc(128, 128, 40, 0, 2 * Math.PI);
+    ctx.fillStyle = gradient2;
+    ctx.fill();
+    
+    ctx.fillStyle = 'white';
+    ctx.font = 'bold 36px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('玉', 128, 128);
+    
+    const link = document.createElement('a');
+    link.download = 'icon.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  </script>
+</body>
+</html>

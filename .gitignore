@@ -1,0 +1,11 @@
+node_modules/
+electron-dist/
+web-dist/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+*.dmg
+*.exe
+*.zip
+*.rar
